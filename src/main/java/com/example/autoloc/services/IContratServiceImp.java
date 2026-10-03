@@ -1,34 +1,51 @@
+
 package com.example.autoloc.services;
+
 import com.example.autoloc.entities.Contrat;
 import com.example.autoloc.repositories.ContratRepository;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+
 @Service
 @AllArgsConstructor
-public class IContratServiceImp implements IContratService{
-/*@Autowired
-private ContratRepository contratRepository;*/
+public class IContratServiceImp implements IContratService {
+
     private final ContratRepository contratRepository;
+
     @Override
     public Contrat ajouterContrat(Contrat contrat) {
         return contratRepository.save(contrat);
     }
+
     @Override
     public Contrat modifierContrat(Contrat contrat) {
         return contratRepository.save(contrat);
     }
+
     @Override
     public List<Contrat> consulterContrats() {
         return contratRepository.findAll();
     }
+
     @Override
-    public Contrat consultetContrat(Long idContrat) {
+    public Contrat consulterContrat(Long idContrat) {
         return contratRepository.findById(idContrat).orElse(null);
     }
+
     @Override
     public void supprimerContrat(Long idContrat) {
         contratRepository.deleteById(idContrat);
     }
+
+    @Override
+    public Contrat consulterContratById(Long idContrat) {
+        return contratRepository.findById(idContrat).orElse(null);
+    }
+    @Override
+    public void supprimerContratById(Long idContrat) {
+        contratRepository.deleteById(idContrat);
+    }
 }
+

@@ -159,7 +159,8 @@ public class IVehiculeServiceImp implements IVehiculeService {
         System.out.println("Date et heure d'actualisation : " +LocalDateTime.now());
     }
     // Q3 : Génération d'un rapport périodique
-    @Scheduled(cron = "0 0 9 * * MON")
+    // Tous les lundis à 09h00 (cron modifiable via la propriété rapport.vehicules.cron)
+    @Scheduled(cron = "${rapport.vehicules.cron:0 0 9 * * MON}")
     public void genererRapportVehicules() {
 
         // Récupérer tous les véhicules

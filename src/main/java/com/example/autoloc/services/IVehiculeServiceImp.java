@@ -86,7 +86,7 @@ public class IVehiculeServiceImp implements IVehiculeService {
 
     @Override
     public List<Vehicule> getVehiculesByAgence(Long idAgence) {
-        return vehiculeRepository.findByAgenceIdAgence(idAgence);
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
     }
 
     @Override

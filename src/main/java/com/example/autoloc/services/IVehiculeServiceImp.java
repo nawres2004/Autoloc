@@ -60,7 +60,12 @@ public class IVehiculeServiceImp implements IVehiculeService {
             equipement.setVehicules(new ArrayList<>());
         }
 
-        equipement.getVehicules().add(vehicule);
+        // Éviter d'affecter deux fois le même équipement au même véhicule
+        boolean dejaAffecte = equipement.getVehicules().stream()
+                .anyMatch(v -> v.getIdVehicule().equals(idVehicule));
+        if (!dejaAffecte) {
+            equipement.getVehicules().add(vehicule);
+        }
 
         equipementRepository.save(equipement);
 

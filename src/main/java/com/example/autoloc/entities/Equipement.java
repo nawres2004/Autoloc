@@ -1,4 +1,5 @@
 package com.example.autoloc.entities;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -20,6 +21,8 @@ public class Equipement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEquipement;
     private String libelle;
+    // Côté propriétaire du ManyToMany : les équipements restent visibles depuis Vehicule
+    @JsonIgnore
     @ManyToMany(fetch = FetchType.LAZY)
     private List<Vehicule> vehicules;
 }

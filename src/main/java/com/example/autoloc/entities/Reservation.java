@@ -1,5 +1,6 @@
 package com.example.autoloc.entities;
 import com.example.autoloc.entities.enums.StatutReservation;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -32,6 +33,7 @@ public class Reservation {
     private Client client;
     @ManyToOne(fetch = FetchType.LAZY)
     private Vehicule vehicule;
+    @JsonIgnore
     @OneToOne(mappedBy = "reservation")
     private Contrat contrat;
 }

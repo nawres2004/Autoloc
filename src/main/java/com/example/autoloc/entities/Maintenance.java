@@ -1,5 +1,4 @@
 package com.example.autoloc.entities;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -23,6 +22,7 @@ public class Maintenance {
     private LocalDate dateDebut;
     private LocalDate dateFin;
     private String description;
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
+    // Sans cascade PERSIST : le véhicule existe déjà, on ne fait que le référencer
+    @ManyToOne(fetch = FetchType.LAZY)
     private Vehicule vehicule;
 }

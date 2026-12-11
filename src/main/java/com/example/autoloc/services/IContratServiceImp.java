@@ -30,22 +30,12 @@ public class IContratServiceImp implements IContratService {
     }
 
     @Override
-    public Contrat consulterContrat(Long idContrat) {
-        return contratRepository.findById(idContrat).orElse(null);
-    }
-
-    @Override
-    public void supprimerContrat(Long idContrat) {
-        contratRepository.deleteById(idContrat);
-    }
-
-    @Override
     public Contrat consulterContratById(Long idContrat) {
         return contratRepository.findById(idContrat).orElse(null);
     }
+
     @Override
     public void supprimerContratById(Long idContrat) {
         contratRepository.deleteById(idContrat);
     }
 }
-

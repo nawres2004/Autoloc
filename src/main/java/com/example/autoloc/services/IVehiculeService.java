@@ -10,4 +10,10 @@ public interface IVehiculeService {
     List<Vehicule> consulterVehicules();
     Vehicule consulterVehicule(Long idVehicule);
     void supprimerVehicule(Long idVehicule);
+    Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
+
+    Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Object[]> countVehiculesByAgence();
 }

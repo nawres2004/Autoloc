@@ -1,6 +1,7 @@
 package com.example.autoloc.entities;
 import com.example.autoloc.entities.enums.CategorieVehicule;
 import com.example.autoloc.entities.enums.StatutVehicule;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -22,6 +23,8 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// Masque les champs techniques du proxy Hibernate (relations LAZY)
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Vehicule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

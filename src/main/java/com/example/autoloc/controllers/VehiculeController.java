@@ -29,4 +29,31 @@ public class VehiculeController {
     public void deleteVehicule(@PathVariable Long idVehicule) {
         vehiculeService.supprimerVehicule(idVehicule);
     }
+    // Affecter un équipement
+    @PutMapping("/affecterEquipement/{idVehicule}/{idEquipement}")
+    public Vehicule affecterEquipement(
+            @PathVariable Long idVehicule,
+            @PathVariable Long idEquipement) {
+
+        return vehiculeService.affecterEquipement(idVehicule, idEquipement);
+    }
+
+    // Désaffecter un équipement
+    @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
+    public Vehicule desaffecterEquipement(
+            @PathVariable Long idVehicule,
+            @PathVariable Long idEquipement) {
+
+        return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    @GetMapping("/getVehiculesByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @GetMapping("/countVehiculesByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
 }

@@ -33,4 +33,14 @@ public class ReservationController {
     public void deleteReservation(@PathVariable Long idReservation) {
         reservationService.supprimerReservation(idReservation);
     }
+
+    @GetMapping("/getReservationsByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    @GetMapping("/countReservationsByClient")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
+    }
 }

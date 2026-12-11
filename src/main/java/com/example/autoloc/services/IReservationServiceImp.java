@@ -1,5 +1,6 @@
 
 package com.example.autoloc.services;
+import java.time.LocalDate;
 import com.example.autoloc.entities.Reservation;
 import com.example.autoloc.repositories.ReservationRepository;
 import lombok.AllArgsConstructor;
@@ -38,5 +39,17 @@ public class IReservationServiceImp implements IReservationService {
     @Override
     public List<Object[]> countReservationsByClient() {
         return reservationRepository.countReservationsByClient();
+    }
+
+    // Scénario 14
+    @Override
+    public List<Reservation> getReservationsDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    // Scénario 15
+    @Override
+    public List<Reservation> getReservationsFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }

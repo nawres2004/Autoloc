@@ -1,4 +1,6 @@
 package com.example.autoloc.controllers;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import com.example.autoloc.entities.Maintenance;
 import com.example.autoloc.services.IMaintenanceService;
 import lombok.AllArgsConstructor;
@@ -31,5 +33,13 @@ public class MaintenanceController {
     @DeleteMapping("/delete/{idMaintenance}")
     public void deleteMaintenance(@PathVariable Long idMaintenance) {
         maintenanceService.supprimerMaintenance(idMaintenance);
+    }
+
+    // Scénario 16 : GET /maintenance/finEntre/2026-12-01/2026-12-31
+    @GetMapping("/finEntre/{dateDebut}/{dateFin}")
+    public List<Maintenance> getMaintenancesFinEntre(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return maintenanceService.getMaintenancesFinEntre(dateDebut, dateFin);
     }
 }

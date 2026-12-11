@@ -1,5 +1,6 @@
 
 package com.example.autoloc.services;
+import java.time.LocalDate;
 import com.example.autoloc.entities.Maintenance;
 import com.example.autoloc.repositories.MaintenanceRepository;
 import lombok.AllArgsConstructor;
@@ -28,5 +29,11 @@ public class IMaintenanceServiceImp implements IMaintenanceService {
     @Override
     public void supprimerMaintenance(Long idMaintenance) {
         maintenanceRepository.deleteById(idMaintenance);
+    }
+
+    // Scénario 16
+    @Override
+    public List<Maintenance> getMaintenancesFinEntre(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 }

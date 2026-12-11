@@ -1,5 +1,8 @@
 
 package com.example.autoloc.services;
+import com.example.autoloc.entities.enums.CategorieVehicule;
+import com.example.autoloc.entities.enums.StatutVehicule;
+import java.math.BigDecimal;
 import com.example.autoloc.entities.Vehicule;
 import com.example.autoloc.repositories.VehiculeRepository;
 import lombok.AllArgsConstructor;
@@ -92,6 +95,54 @@ public class IVehiculeServiceImp implements IVehiculeService {
     @Override
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeRepository.countVehiculesByAgence();
+    }
+
+    // Scénario 8
+    @Override
+    public List<Vehicule> getVehiculesTarifSuperieur(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    // Scénario 9
+    @Override
+    public List<Vehicule> getVehiculesTarifInferieur(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    // Scénario 10
+    @Override
+    public List<Vehicule> getVehiculesTarifSuperieurOuEgal(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    // Scénario 11
+    @Override
+    public List<Vehicule> getVehiculesDisponiblesParMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    // Scénario 12
+    @Override
+    public List<Vehicule> getVehiculesSuvOuBerline() {
+        return vehiculeRepository.findByCategorieOrCategorie(CategorieVehicule.SUV, CategorieVehicule.BERLINE);
+    }
+
+    // Scénario 13
+    @Override
+    public List<Vehicule> getVehiculesParMarqueTarifInferieur(String marque, BigDecimal tarif) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    // Scénario 17
+    @Override
+    public List<Vehicule> getVehiculesDisponiblesTriesParTarif() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    // Scénario 18
+    @Override
+    public List<Vehicule> getVehiculesTriesParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 
     // Q1: Actualisation des données des véhicules

@@ -1,5 +1,6 @@
 
 package com.example.autoloc.services;
+import java.time.LocalDate;
 
 import com.example.autoloc.entities.Reservation;
 import java.util.List;
@@ -13,4 +14,6 @@ public interface IReservationService {
 
     List<Reservation> getReservationsByClient(Long idClient);
     List<Object[]> countReservationsByClient();
+    List<Reservation> getReservationsDebutApres(LocalDate date);
+    List<Reservation> getReservationsFinAvant(LocalDate date);
 }
